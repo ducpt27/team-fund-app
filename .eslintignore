@@ -1,0 +1,15 @@
+# Native folders
+android/
+ios/
+
+# Expo
+.expo/
+.expo-shared/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Misc
+node_modules/

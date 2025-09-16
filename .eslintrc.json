@@ -1,0 +1,147 @@
+{
+  "root": true,
+  "env": {
+    "es2022": true,
+    "node": true,
+    "react-native/react-native": true
+  },
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "project": ["./tsconfig.json"],
+    "ecmaVersion": 2022,
+    "sourceType": "module",
+    "ecmaFeatures": { "jsx": true }
+  },
+  "settings": {
+    "react": { "version": "detect" },
+    "import/resolver": {
+      "typescript": { "alwaysTryTypes": true, "project": "./tsconfig.json" },
+      "node": { "extensions": [".js", ".jsx", ".ts", ".tsx"] }
+    }
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended",
+    "plugin:react-native/all",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:import/errors",
+    "plugin:import/warnings",
+    "plugin:import/typescript",
+    "plugin:sonarjs/recommended-legacy",
+    "prettier",
+    "plugin:@tanstack/eslint-plugin-query/recommended"
+  ],
+  "plugins": [
+    "react",
+    "react-hooks",
+    "react-native",
+    "@typescript-eslint",
+    "import",
+    "prettier",
+    "sonarjs"
+  ],
+  "rules": {
+    /* Core */
+    "arrow-spacing": ["error", { "before": true, "after": true }],
+    "curly": ["error", "multi-line"],
+    "eqeqeq": ["error", "always"],
+    "no-console": ["error", { "allow": ["error", "info"] }],
+    "no-duplicate-imports": "error",
+    "no-eval": "error",
+    "no-lonely-if": "error",
+    "no-throw-literal": "error",
+    "no-var": "error",
+    "prefer-object-spread": "error",
+    "max-params": ["error", 6],
+    "object-curly-spacing": ["error", "always"],
+    "padding-line-between-statements": [
+      "error",
+      { "blankLine": "never", "prev": "import", "next": "import" },
+      { "blankLine": "always", "prev": "block-like", "next": "export" },
+      { "blankLine": "always", "prev": "export", "next": "block-like" },
+      { "blankLine": "always", "prev": "import", "next": "export" },
+      { "blankLine": "always", "prev": "import", "next": "block-like" }
+    ],
+
+    /* TypeScript — ưu tiên rule của TS thay cho Sonar/ESLint trùng lặp */
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+    ],
+    "no-unused-vars": "off",
+    "sonarjs/no-unused-vars": "off",
+
+    /* React & Hooks */
+    "react/prop-types": "off",
+    "react/display-name": "off",
+    "react/no-array-index-key": "error",
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "off",
+
+    /* React Native */
+    "react-native/no-inline-styles": "warn",
+    "react-native/no-raw-text": "off",
+    "react-native/no-single-element-style-arrays": "error",
+    "react-native/split-platform-components": "off",
+
+    /* Import */
+    "import/no-unresolved": "error",
+    "import/order": [
+      "error",
+      {
+        "groups": [
+          "builtin",
+          "external",
+          "internal",
+          "parent",
+          "sibling",
+          "index",
+          "object",
+          "type"
+        ],
+        "newlines-between": "always",
+        "alphabetize": { "order": "asc", "caseInsensitive": true }
+      }
+    ],
+    "import/export": "off",
+    "import/named": "off",
+    "import/no-named-as-default": "off",
+
+    /* Prettier */
+    "prettier/prettier": "error",
+
+    /* SonarJS — giữ lại các rule “logic”, tắt các rule gây nhiễu cho RN */
+    "sonarjs/no-hardcoded-credentials": "off",
+    "sonarjs/no-nested-functions": "off",
+    "sonarjs/no-nested-conditional": "error",
+    "sonarjs/duplicates-in-character-class": "error",
+    "sonarjs/no-all-duplicated-branches": "error",
+    "sonarjs/no-dead-store": "error",
+    "sonarjs/no-duplicate-in-composite": "error",
+    "sonarjs/no-duplicated-branches": "error",
+    "sonarjs/no-identical-expressions": "error",
+    "sonarjs/no-identical-functions": "error",
+    "sonarjs/no-nested-assignment": "error",
+    "sonarjs/no-redundant-assignments": "error",
+    "sonarjs/no-redundant-jump": "error",
+    "sonarjs/cognitive-complexity": "off",
+    "sonarjs/no-small-switch": "off",
+    "sonarjs/max-switch-cases": "off",
+    "sonarjs/regex-complexity": "off",
+    "sonarjs/slow-regex": "off",
+    "sonarjs/no-clear-text-protocols": "off",
+    "sonarjs/no-ignored-exceptions": "off",
+    "sonarjs/todo-tag": "off"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.{ts,tsx}", "**/__tests__/**/*.{ts,tsx}"],
+      "env": { "jest": true },
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["babel.config.js"]
+}
